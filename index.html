@@ -434,18 +434,81 @@
       .stick .cta { width: auto; flex: none; padding: 13px 18px; font-size: 15.5px; box-shadow: none; }
       .stick .cta .ico { width: 16px; height: 16px; }
       @media (min-width: 960px) { .stick { display: none; } }
+
+      /* --------------------------------------------------- Christmas offer
+         Only while the offer runs: everything here rides on .when-promo, so it all goes when
+         LAUNCH_END passes. Cranberry with a thin gold for the offer itself; the brand's navy,
+         cream and steel blue stay, and the buy buttons stay steel blue. Snow falls only on the
+         dark bands, and not at all for anyone who asks for reduced motion. */
+      :root { --berry: #a51d32; --berry-deep: #7e1426; --berry-soft: #fbeaec; --gold: #d9b56b; }
+      .bar.xmas {
+        position: relative; overflow: hidden;
+        background: linear-gradient(90deg, var(--berry-deep), var(--berry) 50%, var(--berry-deep));
+        color: #f7dfe3; padding: 10px 16px;
+      }
+      .bar.xmas::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      }
+      .bar.xmas .txt { position: relative; z-index: 1; }
+      .bar.xmas b, .bar.xmas span[data-cd-compact] { color: #fff; }
+      .bar.xmas .star { width: 13px; height: 13px; color: var(--gold); vertical-align: -1px; margin-right: 6px; }
+      .deal.xmas { position: relative; border-top: 3px solid var(--berry); padding-top: 28px; }
+      .xmas-tag {
+        position: absolute; top: -14px; left: 18px;
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--berry); color: #fff; border-radius: 999px; padding: 5px 13px 5px 10px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500;
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+        box-shadow: 0 6px 16px rgba(126, 20, 38, 0.28), inset 0 0 0 1px rgba(217, 181, 107, 0.55);
+      }
+      .xmas-tag .ico { width: 14px; height: 14px; color: var(--gold); }
+      .deal.xmas .save { background: var(--berry-soft); color: var(--berry); }
+      .deal.xmas .cd-head .ico { color: var(--berry); }
+      .deal.xmas .cd-grid div { background: var(--berry-soft); }
+      .deal.xmas .cd-grid b { color: var(--berry-deep); }
+      .close { position: relative; overflow: hidden; }
+      .close .wrap { position: relative; z-index: 1; }
+      .close .xmas-kick { color: var(--gold); margin-bottom: 14px; }
+      .close .xmas-kick .ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+      .close .xmas-line { color: #fff; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 21px; margin: -10px auto 22px; }
+      .close .save.when-promo { background: rgba(217, 181, 107, 0.16); color: var(--gold); }
+      .close.xmas-on .cover { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 90px 10px rgba(217, 181, 107, 0.22); }
+      .snow { position: absolute; inset: 0; pointer-events: none; }
+      .snow i {
+        position: absolute; top: -12px; left: var(--x); width: var(--s); height: var(--s);
+        border-radius: 50%; opacity: var(--o);
+        background: radial-gradient(circle, #fff 0 42%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0) 72%);
+        animation: snowfall var(--t) linear var(--d) infinite;
+      }
+      .bar .snow { --fall: 64px; }
+      .close .snow { --fall: 1250px; }
+      /* a cranberry sash across the top corner of the first photo, clear of the book */
+      .slide.first { position: relative; }
+      .sash {
+        position: absolute; top: 24px; right: -62px; width: 230px; transform: rotate(45deg); z-index: 1;
+        background: linear-gradient(180deg, var(--berry), var(--berry-deep));
+        border-top: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold);
+        color: #fff; text-align: center; padding: 8px 0 7px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500;
+        font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+        box-shadow: 0 6px 16px rgba(80, 10, 22, 0.35);
+      }
+      @keyframes snowfall { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--fall)); } }
+      @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
     </style>
     <script>
       // ---------------------------------------------------------------------
-      // PRICING: the one place to edit when the launch price changes.
-      //   LAUNCH_END        the last moment of the launch price: the end of 1 December, Sofia time
-      //   CHECKOUT_LAUNCH   the Stripe Payment Link for the launch price ($11.99)
+      // PRICING: the one place to edit when the offer price changes.
+      //   LAUNCH_END        the last moment of the offer price: the end of 31 December, Sofia time
+      //                     (the launch price ran to 1 December; from 4 December it is the Christmas offer)
+      //   CHECKOUT_LAUNCH   the Stripe Payment Link for the offer price ($11.99)
       //   CHECKOUT_REGULAR  the Stripe Payment Link for the regular price ($19.99)
       // Until LAUNCH_END the page shows the launch price and every "Get the book" button
       // uses CHECKOUT_LAUNCH. From then on it shows the regular price and uses
       // CHECKOUT_REGULAR. The prices and the date written in the page text are plain text.
       // ---------------------------------------------------------------------
-      const LAUNCH_END = new Date("2026-12-01T23:59:59+02:00");
+      const LAUNCH_END = new Date("2026-12-31T23:59:59+02:00");
       const CHECKOUT_LAUNCH = "https://buy.stripe.com/cNi6oGcwW5CrcQe0lT63K01";
       const CHECKOUT_REGULAR = "https://buy.stripe.com/6oU8wO7cCgh5dUid8F63K00";
 
@@ -465,10 +528,12 @@
       <symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5" /><path d="M11 18h2" /></symbol>
       <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4" /><path d="M10.8 12.2L20 3M16 7l3 3" /></symbol>
       <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="7.5" cy="7.5" r="1.5" /></symbol>
+      <symbol id="i-flake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.3L6.9 9.4 6 6.1M17.1 17.9l.9 3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M18 6.1l-.9 3.3 3.3.9" /></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v9h14v-9M12 8v13M12 8c-1.5-3-5-4-5.5-2S9 8 12 8zM12 8c1.5-3 5-4 5.5-2S15 8 12 8z" /></symbol>
       <symbol id="i-source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></symbol>
     </svg>
 
-    <div class="bar when-promo">Launch price <b>$11.99</b> · <span data-cd-compact>until 1 December</span> · then $19.99</div>
+    <div class="bar xmas when-promo"><div class="snow" data-n="18" data-speed="0.35" data-size="0.6" aria-hidden="true"></div><span class="txt"><svg class="ico star" aria-hidden="true"><use href="#i-flake" /></svg>Christmas offer <b>$11.99</b> · <span data-cd-compact>until 31 December</span> · then $19.99</span></div>
 
     <header>
       <div class="head">
@@ -496,7 +561,8 @@
         </div>
         <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Photographs of the book">
           <div class="track" id="track" tabindex="0" role="group" aria-label="Photos">
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="slide first" role="group" aria-roledescription="slide" aria-label="1 of 3">
+              <span class="sash when-promo" aria-hidden="true">Christmas</span>
               <picture>
                 <source
                   type="image/webp"
@@ -565,15 +631,16 @@
             you live.</span>
           </p>
 
-          <div class="deal">
+          <div class="deal" data-xmas>
+            <span class="xmas-tag when-promo"><svg class="ico" aria-hidden="true"><use href="#i-gift" /></svg>Christmas offer</span>
             <div class="price">
               <b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b>
               <s class="when-promo"><span class="sr-only">regular price </span>$19.99</s>
               <span class="save when-promo">Save 40%</span>
             </div>
-            <div class="countdown when-promo" role="timer" data-cd aria-label="Time left at the launch price, which ends on 1 December">
+            <div class="countdown when-promo" role="timer" data-cd aria-label="Time left at the Christmas price, which ends on 31 December">
               <div class="cd-head"><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg>
-                <span data-cd-normal><b>Launch price ends</b> 1 December</span><span data-cd-last hidden><b>Last day</b> at the launch price</span></div>
+                <span data-cd-normal><b>Christmas price ends</b> 31 December</span><span data-cd-last hidden><b>Last day</b> of the Christmas price</span></div>
               <div class="cd-grid">
                 <div><b data-d>--</b><span>days</span></div>
                 <div><b data-h>--</b><span>hours</span></div>
@@ -810,7 +877,7 @@
               <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-tag" /></svg></span>
               <div>
                 <div class="mono">Price</div>
-                <p><span class="when-promo"><b>$11.99 until 1 December, then $19.99.</b></span><span class="when-full"><b>$19.99.</b></span> Paid once.</p>
+                <p><span class="when-promo"><b>$11.99 for Christmas, until 31 December, then $19.99.</b></span><span class="when-full"><b>$19.99.</b></span> Paid once.</p>
               </div>
             </li>
           </ul>
@@ -856,8 +923,8 @@
             <details>
               <summary>When do I get it?</summary>
               <p>
-                The moment you pay, both files at once. It is not a pre-order<span class="when-promo">: 1
-                December is only the day the price goes up</span>.
+                The moment you pay, both files at once. It is not a pre-order<span class="when-promo">: 31
+                December is only the last day of the Christmas price</span>.
               </p>
             </details>
             <details>
@@ -881,18 +948,21 @@
 
       <!-- ---------------------------------------------------------- close -->
       <section class="close dark">
+        <div class="snow when-promo" data-n="70" data-speed="1" aria-hidden="true"></div>
         <div class="wrap">
+          <div class="xmas-kick mono when-promo"><svg class="ico" aria-hidden="true"><use href="#i-flake" /></svg>Christmas offer · until 31 December</div>
           <div class="cover"><img src="img/standing-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="" /></div>
           <h2>Your body runs your whole life. <i>Learn how to run it.</i></h2>
           <p>Thirty-four chapters, one complete system, yours the moment you pay.</p>
+          <p class="xmas-line when-promo">Start the new year knowing how your body works.</p>
           <div class="price">
             <b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b>
             <s class="when-promo"><span class="sr-only">regular price </span>$19.99</s>
             <span class="save when-promo">Save 40%</span>
           </div>
-          <div class="countdown when-promo" role="timer" data-cd aria-label="Time left at the launch price, which ends on 1 December">
+          <div class="countdown when-promo" role="timer" data-cd aria-label="Time left at the Christmas price, which ends on 31 December">
             <div class="cd-head"><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg>
-              <span data-cd-normal><b>Launch price ends</b> 1 December</span><span data-cd-last hidden><b>Last day</b> at the launch price</span></div>
+              <span data-cd-normal><b>Christmas price ends</b> 31 December</span><span data-cd-last hidden><b>Last day</b> of the Christmas price</span></div>
             <div class="cd-grid">
               <div><b data-d>--</b><span>days</span></div>
               <div><b data-h>--</b><span>hours</span></div>
@@ -923,12 +993,30 @@
     </footer>
 
     <div class="stick" id="stick" inert>
-      <div class="t"><b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b><s class="when-promo"><span class="sr-only">regular price </span>$19.99</s><em>How Your Body Really Works · PDF and EPUB</em></div>
+      <div class="t"><b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b><s class="when-promo"><span class="sr-only">regular price </span>$19.99</s><em><span class="when-promo">Christmas offer · </span>How Your Body Really Works · PDF and EPUB</em></div>
       <a class="cta" href="#" data-role="buy">Get the book <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
     </div>
 
     <script>
-      // Every "Get the book" button points at the launch link until LAUNCH_END, then at the
+      // While the offer runs, the price card wears its Christmas dress (the class goes when the
+      // page switches to the regular price, with everything else marked .when-promo).
+      const xmasDeal = document.querySelector("[data-xmas]"), xmasClose = document.querySelector(".close");
+      if (Date.now() < LAUNCH_END) { xmasDeal.classList.add("xmas"); xmasClose.classList.add("xmas-on"); }
+
+      // Snow on the dark bands: a fixed set of flakes (the same on every visit), each falling
+      // at its own speed and drift. CSS stops it for anyone who asks for reduced motion.
+      document.querySelectorAll(".snow").forEach((box, k) => {
+        const n = +box.dataset.n || 24, speed = +box.dataset.speed || 1, size = +box.dataset.size || 1;
+        const r = (i, j) => { const x = Math.sin((i + 1) * 12.9898 + (k + 1) * 78.233 + j * 37.719) * 43758.5453; return x - Math.floor(x); };
+        for (let i = 0; i < n; i++) {
+          const f = document.createElement("i"), t = (9 + r(i, 4) * 10) * speed;
+          f.style.cssText = "--x:" + (r(i, 1) * 100).toFixed(1) + "%;--s:" + ((2.5 + r(i, 2) * r(i, 7) * 6) * size).toFixed(1) + "px;--o:" +
+            (0.3 + r(i, 3) * 0.55).toFixed(2) + ";--t:" + t.toFixed(1) + "s;--d:" + (-r(i, 5) * t).toFixed(1) + "s;--dx:" + ((r(i, 6) - 0.5) * 70).toFixed(0) + "px";
+          box.appendChild(f);
+        }
+      });
+
+      // Every "Get the book" button points at the offer link until LAUNCH_END, then at the
       // regular link (both are set at the top of the page, in the PRICING block).
       function setLinks() {
         const href = Date.now() >= LAUNCH_END ? CHECKOUT_REGULAR : CHECKOUT_LAUNCH;
@@ -946,6 +1034,8 @@
         const left = LAUNCH_END - Date.now();
         if (left <= 0) {
           document.documentElement.classList.add("promo-over");
+          xmasDeal.classList.remove("xmas");
+          xmasClose.classList.remove("xmas-on");
           setLinks();
           clearInterval(timer);
           return;
