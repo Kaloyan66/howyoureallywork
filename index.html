@@ -10,7 +10,7 @@
     <title>How Your Body Really Works, the book</title>
     <meta
       name="description"
-      content="The complete guide to how your body really works: living longer, ageing slower and feeling better. PDF and EPUB, instant download."
+      content="The complete guide to how your body really works: living longer, ageing slower and feeling better. PDF and EPUB, with two bonus guides, instant download."
     />
     <meta name="theme-color" content="#00274b" />
     <meta property="og:title" content="How Your Body Really Works" />
@@ -496,6 +496,40 @@
       }
       @keyframes snowfall { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--fall)); } }
       @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+
+      /* --------------------------------------------------- the bundle on the first screen */
+      .bonus-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 14px; font-size: 15px; color: var(--ink-soft); }
+      .bonus-line .plus { display: inline-flex; align-items: center; gap: 6px; background: var(--berry, #a51d32); color: #fff; border-radius: 999px;
+        padding: 6px 12px 5px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 11.5px; letter-spacing: 0.12em;
+        text-transform: uppercase; box-shadow: inset 0 0 0 1px rgba(217, 181, 107, 0.6); }
+      .bonus-line .plus .ico { width: 14px; height: 14px; color: var(--gold, #d9b56b); }
+      .incl { list-style: none; margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--rule); display: grid; gap: 10px; }
+      .incl li { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; }
+      .incl img { width: 34px; height: 51px; object-fit: cover; border-radius: 2px 3px 3px 2px; box-shadow: 0 3px 8px rgba(0, 20, 40, 0.25); }
+      .incl b { display: block; font-size: 15px; line-height: 1.25; color: var(--ink); font-weight: 600; }
+      .incl span span { display: block; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
+      .incl em { font-style: normal; font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 500; font-size: 11px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--berry, #a51d32); background: rgba(165, 29, 50, 0.08); border-radius: 999px; padding: 4px 9px 3px; }
+      .incl .val { color: var(--ink-faint); font-family: inherit; font-size: 12.5px; letter-spacing: 0; text-transform: none; background: none; padding: 0; }
+      .for-all { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+      .for-all b { color: var(--ink); }
+      /* --------------------------------------------------- the set: the book and its two bonus guides */
+      .set-lead { max-width: 640px; }
+      .set-grid { display: grid; gap: 20px; margin-top: 30px; }
+      @media (min-width: 760px) { .set-grid { grid-template-columns: repeat(3, 1fr); } }
+      .set-item { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 24px 22px 20px; display: flex; flex-direction: column; }
+      .set-cover { width: 100%; max-width: 190px; margin: 0 auto 20px; }
+      .set-cover img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px 6px 6px 3px;
+        box-shadow: 0 16px 32px rgba(0, 20, 40, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12); }
+      .set-tag { color: var(--accent); margin-bottom: 8px; }
+      .set-tag.free { color: var(--berry, #a51d32); }
+      .set-item h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 27px; line-height: 1.05; margin: 0 0 8px; color: var(--ink); }
+      .set-item .set-for { font-size: 15px; color: var(--ink-soft); margin: 0 0 12px; }
+      .set-item ul { list-style: none; margin: 0 0 14px; padding: 0; }
+      .set-item li { position: relative; padding-left: 18px; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); margin-bottom: 6px; }
+      .set-item li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+      .set-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--ink-faint); }
     </style>
     <script>
       // ---------------------------------------------------------------------
@@ -533,7 +567,7 @@
       <symbol id="i-source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></symbol>
     </svg>
 
-    <div class="bar xmas when-promo"><div class="snow" data-n="18" data-speed="0.35" data-size="0.6" aria-hidden="true"></div><span class="txt"><svg class="ico star" aria-hidden="true"><use href="#i-flake" /></svg>Christmas offer <b>$11.99</b> · <span data-cd-compact>until 31 December</span> · then $19.99</span></div>
+    <div class="bar xmas when-promo"><div class="snow" data-n="18" data-speed="0.35" data-size="0.6" aria-hidden="true"></div><span class="txt"><svg class="ico star" aria-hidden="true"><use href="#i-flake" /></svg>Christmas offer <b>$11.99</b> · <b>+ 2 free bonus guides</b> · <span data-cd-compact>until 31 December</span></span></div>
 
     <header>
       <div class="head">
@@ -557,12 +591,26 @@
             <li><b>7</b> parts</li>
             <li>Instant download</li>
           </ul>
+          <div class="bonus-line"><span class="plus"><svg class="ico" aria-hidden="true"><use href="#i-gift" /></svg>+ 2 free bonus guides</span><span>The book and two guides you can use tonight, for one price.</span></div>
 
         </div>
         <div class="gallery" role="region" aria-roledescription="carousel" aria-label="Photographs of the book">
           <div class="track" id="track" tabindex="0" role="group" aria-label="Photos">
-            <div class="slide first" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <div class="slide first" role="group" aria-roledescription="slide" aria-label="1 of 4">
               <span class="sash when-promo" aria-hidden="true">Christmas</span>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="img/bundle-480.webp 480w, img/bundle-720.webp 720w, img/bundle-1000.webp 1000w"
+                  sizes="(min-width: 960px) 500px, 86vw"
+                />
+                <img
+                  src="img/bundle-720.jpg" width="720" height="900" fetchpriority="high" decoding="async"
+                  alt="The set: How Your Body Really Works standing behind its two bonus guides, The 10-Minute Body Check with a brass stopwatch on green, and Five Minutes That Save a Life with an anatomical model of lungs on red."
+                />
+              </picture>
+            </div>
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
               <picture>
                 <source
                   type="image/webp"
@@ -570,12 +618,12 @@
                   sizes="(min-width: 960px) 500px, 86vw"
                 />
                 <img
-                  src="img/standing-720.jpg" width="720" height="900" fetchpriority="high" decoding="async"
+                  src="img/standing-720.jpg" width="720" height="900" loading="lazy" decoding="async"
                   alt="The book standing upright on a pale plaster ledge in soft window light. The cream cover reads How Your Body Really Works, above an anatomical model of a human heart."
                 />
               </picture>
             </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
               <picture>
                 <source
                   type="image/webp"
@@ -588,7 +636,7 @@
                 />
               </picture>
             </div>
-            <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
               <picture>
                 <source
                   type="image/webp"
@@ -602,7 +650,7 @@
               </picture>
             </div>
           </div>
-          <span class="count mono" aria-hidden="true"><b data-count>1</b> / 3</span>
+          <span class="count mono" aria-hidden="true"><b data-count>1</b> / 4</span>
           <button class="gbtn prev" type="button" aria-label="Previous photo" aria-controls="track" aria-disabled="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
@@ -613,13 +661,16 @@
         </div>
 
         <div class="thumbs" role="group" aria-label="Choose a photo">
-          <button class="thumb" type="button" aria-label="Photo 1: the book standing upright" aria-current="true">
+          <button class="thumb" type="button" aria-label="Photo 1: the book and its two bonus guides" aria-current="true">
+            <img src="img/bundle-thumb.webp" width="160" height="200" alt="" decoding="async" />
+          </button>
+          <button class="thumb" type="button" aria-label="Photo 2: the book standing upright" aria-current="false">
             <img src="img/standing-thumb.webp" width="160" height="200" alt="" decoding="async" />
           </button>
-          <button class="thumb" type="button" aria-label="Photo 2: the book on a wooden desk" aria-current="false">
+          <button class="thumb" type="button" aria-label="Photo 3: the book on a wooden desk" aria-current="false">
             <img src="img/desk-thumb.webp" width="160" height="200" alt="" decoding="async" />
           </button>
-          <button class="thumb" type="button" aria-label="Photo 3: the cover on a phone" aria-current="false">
+          <button class="thumb" type="button" aria-label="Photo 4: the cover on a phone" aria-current="false">
             <img src="img/phone-thumb.webp" width="160" height="200" alt="" decoding="async" />
           </button>
         </div>
@@ -633,11 +684,17 @@
 
           <div class="deal" data-xmas>
             <span class="xmas-tag when-promo"><svg class="ico" aria-hidden="true"><use href="#i-gift" /></svg>Christmas offer</span>
+            <ul class="incl" aria-label="What you get">
+              <li><img src="img/set-book.webp" width="34" height="51" alt="" /><span><b>How Your Body Really Works</b><span>The book · 200 pages · PDF and EPUB</span></span><em class="val">Included</em></li>
+              <li><img src="img/set-body-check.webp" width="34" height="51" alt="" /><span><b>The 10-Minute Body Check</b><span>Bonus 1 · seven home tests</span></span><em>Free</em></li>
+              <li><img src="img/set-lifesaver.webp" width="34" height="51" alt="" /><span><b>Five Minutes That Save a Life</b><span>Bonus 2 · twelve emergencies</span></span><em>Free</em></li>
+            </ul>
             <div class="price">
               <b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b>
               <s class="when-promo"><span class="sr-only">regular price </span>$19.99</s>
               <span class="save when-promo">Save 40%</span>
             </div>
+            <p class="for-all"><b>One price for all three.</b> The bonus guides come free with the book.</p>
             <div class="countdown when-promo" role="timer" data-cd aria-label="Time left at the Christmas price, which ends on 31 December">
               <div class="cd-head"><svg class="ico" aria-hidden="true"><use href="#i-clock" /></svg>
                 <span data-cd-normal><b>Christmas price ends</b> 31 December</span><span data-cd-last hidden><b>Last day</b> of the Christmas price</span></div>
@@ -647,7 +704,7 @@
                 <div><b data-m>--</b><span>minutes</span></div>
               </div>
             </div>
-            <a class="cta" href="#" data-role="buy">Get the book <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a class="cta" href="#" data-role="buy">Get the book + 2 bonuses <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
             <p class="secure">
               <svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg>
               Secure checkout with Stripe
@@ -661,7 +718,7 @@
           </div>
           <p class="gcap">
             The photographs show the book as an object so you can see the design. What you get is
-            the PDF and the EPUB.
+            the PDF and the EPUB, with the two bonus guides as PDFs.
           </p>
         </div>
       </div>
@@ -829,6 +886,55 @@
         </div>
       </section>
 
+      <!-- ------------------------------------------------------------ the set -->
+      <!-- The book and its two bonus guides (from 18 December 2026). Covers: img/set-*.webp, from the guides' own
+           builds in PAYG (projects/How You Really Work/product/bonuses). Every buyer gets the bonuses, earlier ones too. -->
+      <section class="white set" id="set">
+        <div class="wrap wide">
+          <div class="kick mono">One price, three books</div>
+          <h2>Understand it. Check it. <i>Protect it.</i></h2>
+          <p class="set-lead">The book comes with two short guides you can use tonight, free with every copy.</p>
+          <div class="set-grid">
+            <article class="set-item">
+              <div class="set-cover"><picture><source type="image/webp" srcset="img/set-book.webp" /><img src="img/set-book.jpg" width="480" height="720" loading="lazy" decoding="async" alt="The cover of How Your Body Really Works: an anatomical model of a heart on cream paper." /></picture></div>
+              <div class="set-tag mono">The book</div>
+              <h3>How Your Body <i>Really</i> Works</h3>
+              <p class="set-for">For understanding the body you live in, and what really changes it.</p>
+              <ul>
+                <li>34 chapters in seven parts, from how the body runs to what to ignore</li>
+                <li>A clear plan at the end of every chapter</li>
+                <li>Every claim sourced, and the weak evidence named as weak</li>
+              </ul>
+              <div class="set-meta mono">200 pages · PDF and EPUB</div>
+            </article>
+            <article class="set-item">
+              <div class="set-cover"><picture><source type="image/webp" srcset="img/set-body-check.webp" /><img src="img/set-body-check.jpg" width="480" height="720" loading="lazy" decoding="async" alt="The cover of The 10-Minute Body Check: an open brass stopwatch on dark green felt." /></picture></div>
+              <div class="set-tag free mono">Free bonus 1</div>
+              <h3>The 10-Minute Body Check</h3>
+              <p class="set-for">For knowing where you stand, tonight, with nothing but a chair and a timer.</p>
+              <ul>
+                <li>Seven home tests: the floor test, one-leg stand, walking speed, chair stands, resting pulse, waist and push-ups</li>
+                <li>What each result meant for the people in real studies</li>
+                <li>A habit to work on for each test, and a score card to repeat</li>
+              </ul>
+              <div class="set-meta mono">12 pages · PDF</div>
+            </article>
+            <article class="set-item">
+              <div class="set-cover"><picture><source type="image/webp" srcset="img/set-lifesaver.webp" /><img src="img/set-lifesaver.jpg" width="480" height="720" loading="lazy" decoding="async" alt="The cover of Five Minutes That Save a Life: an anatomical model of a pair of lungs on dark red velvet." /></picture></div>
+              <div class="set-tag free mono">Free bonus 2</div>
+              <h3>Five Minutes That Save a Life</h3>
+              <p class="set-for">For the moment someone in front of you needs help, and you need to know what to do.</p>
+              <ul>
+                <li>Twelve emergencies, one page each: CPR, choking, heart attack, stroke, bleeding and more</li>
+                <li>What to do, and what never to do, from official first aid guidance</li>
+                <li>A card to cut out and keep on your fridge</li>
+              </ul>
+              <div class="set-meta mono">19 pages · PDF</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- ---------------------------------------------------- what you get -->
       <section class="white">
         <div class="wrap wide">
@@ -840,7 +946,7 @@
               <div>
                 <div class="mono">Formats</div>
                 <p><b>PDF and EPUB.</b> A PDF laid out properly for reading, and an EPUB for
-                e-readers. You get both.</p>
+                e-readers. You get both, plus the two bonus guides as PDFs.</p>
               </div>
             </li>
             <li>
@@ -854,7 +960,7 @@
               <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg></span>
               <div>
                 <div class="mono">Delivery</div>
-                <p><b>Immediate.</b> Both files are yours the moment you pay. This is not a
+                <p><b>Immediate.</b> Every file is yours the moment you pay. This is not a
                 pre-order.</p>
               </div>
             </li>
@@ -883,7 +989,7 @@
           </ul>
           <div class="inline-buy">
             <a class="cta" href="#" data-role="buy">Get the book for <span class="when-promo">$11.99</span><span class="when-full">$19.99</span> <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-            <p class="note">PDF and EPUB · delivered immediately</p>
+            <p class="note">PDF and EPUB · 2 bonus guides · delivered immediately</p>
           </div>
         </div>
       </section>
@@ -899,8 +1005,10 @@
               <summary>What exactly do I get?</summary>
               <p>
                 The full book as a PDF laid out properly for reading and an EPUB for e-readers:
-                200 pages, seven parts, thirty-four chapters. Both files are yours the moment you
-                pay, on as many of your own devices as you like.
+                200 pages, seven parts, thirty-four chapters. Two bonus guides come with it as PDFs:
+                The 10-Minute Body Check, seven tests you can do at home, and Five Minutes That Save
+                a Life, what to do in twelve emergencies. Every file is yours the moment you pay, on
+                as many of your own devices as you like.
               </p>
             </details>
             <details>
@@ -923,7 +1031,7 @@
             <details>
               <summary>When do I get it?</summary>
               <p>
-                The moment you pay, both files at once. It is not a pre-order<span class="when-promo">: 31
+                The moment you pay, every file at once. It is not a pre-order<span class="when-promo">: 31
                 December is only the last day of the Christmas price</span>.
               </p>
             </details>
@@ -953,7 +1061,7 @@
           <div class="xmas-kick mono when-promo"><svg class="ico" aria-hidden="true"><use href="#i-flake" /></svg>Christmas offer · until 31 December</div>
           <div class="cover"><img src="img/standing-480.webp" width="480" height="600" loading="lazy" decoding="async" alt="" /></div>
           <h2>Your body runs your whole life. <i>Learn how to run it.</i></h2>
-          <p>Thirty-four chapters, one complete system, yours the moment you pay.</p>
+          <p>Thirty-four chapters and two bonus guides, yours the moment you pay.</p>
           <p class="xmas-line when-promo">Start the new year knowing how your body works.</p>
           <div class="price">
             <b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b>
@@ -993,7 +1101,7 @@
     </footer>
 
     <div class="stick" id="stick" inert>
-      <div class="t"><b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b><s class="when-promo"><span class="sr-only">regular price </span>$19.99</s><em><span class="when-promo">Christmas offer · </span>How Your Body Really Works · PDF and EPUB</em></div>
+      <div class="t"><b><span class="when-promo">$11.99</span><span class="when-full">$19.99</span></b><s class="when-promo"><span class="sr-only">regular price </span>$19.99</s><em><span class="when-promo">Christmas offer · </span>How Your Body Really Works · + 2 bonus guides</em></div>
       <a class="cta" href="#" data-role="buy">Get the book <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg></a>
     </div>
 

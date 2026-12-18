@@ -28,6 +28,9 @@
 const FILES = {
   pdf: { key: "how-your-body-really-works.pdf", name: "How Your Body Really Works.pdf" },
   epub: { key: "how-your-body-really-works.epub", name: "How Your Body Really Works.epub" },
+  // the two bonuses that come with the book (from 18 December 2026); every buyer, earlier ones included, gets them
+  "body-check": { key: "the-10-minute-body-check.pdf", name: "The 10-Minute Body Check.pdf" },
+  lifesaver: { key: "five-minutes-that-save-a-life.pdf", name: "Five Minutes That Save a Life.pdf" },
 };
 const LINK_SECONDS = 300;
 
