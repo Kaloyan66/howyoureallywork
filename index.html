@@ -191,7 +191,7 @@
       /* buy box */
       .buy { display: flex; flex-direction: column; padding: 18px var(--pad) 0; }
       .buy .promise { order: 1; margin: 18px 0 0; }
-      .buy .gcap { order: 2; }
+      .aside { padding: 0 var(--pad); }
       .eyebrow { display: none; color: var(--accent); margin-bottom: 10px; }
       h1 {
         font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
@@ -255,8 +255,8 @@
         .pdp {
           display: grid; padding: 36px var(--pad) 80px;
           grid-template-columns: 68px minmax(0, 500px) minmax(0, 430px);
-          grid-template-rows: auto 1fr;
-          grid-template-areas: "thumbs gallery title" "thumbs gallery buy";
+          grid-template-rows: auto auto 1fr;
+          grid-template-areas: "thumbs gallery title" "thumbs gallery buy" "thumbs aside buy";
           justify-content: center; align-items: start; column-gap: 28px;
         }
         .title { grid-area: title; padding: 0 0 12px 20px; }
@@ -266,6 +266,8 @@
         .thumb { width: 68px; }
         .buy { grid-area: buy; padding: 0 0 0 20px; }
         .buy .promise { order: 0; margin: 0 0 20px; }
+        .aside { grid-area: aside; padding: 0; }
+        .aside .perks { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
         .track { margin: 0 -18px; padding: 4px 18px 26px; scroll-padding-inline: 18px; gap: 24px; }
         .slide { flex-basis: 100%; max-width: none; }
         .count { left: 14px; top: 18px; }
@@ -709,13 +711,16 @@
               <svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg>
               Secure checkout with Stripe
             </p>
-            <ul class="perks">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>PDF and EPUB</b>, delivered immediately</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>200 pages</b>: seven parts, thirty-four chapters</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>A clear action plan</b> at the end of every chapter</span></li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>Reads on anything</b>: phone, tablet, laptop or e-reader</span></li>
-            </ul>
           </div>
+        </div>
+        <!-- under the photo on a wide screen (it filled the space left by the taller buy box), after the buy box on a phone -->
+        <div class="aside">
+          <ul class="perks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>PDF and EPUB</b>, delivered immediately</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>200 pages</b>: seven parts, thirty-four chapters</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>A clear action plan</b> at the end of every chapter</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check" /></svg><span><b>Reads on anything</b>: phone, tablet, laptop or e-reader</span></li>
+          </ul>
           <p class="gcap">
             The photographs show the book as an object so you can see the design. What you get is
             the PDF and the EPUB, with the two bonus guides as PDFs.
