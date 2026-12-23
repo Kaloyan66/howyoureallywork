@@ -26,11 +26,11 @@
 // To take a purchase's access away (a refund, a chargeback), delete its two KV keys.
 
 const FILES = {
-  pdf: { key: "how-your-body-really-works.pdf", name: "How Your Body Really Works.pdf" },
-  epub: { key: "how-your-body-really-works.epub", name: "How Your Body Really Works.epub" },
+  pdf: { key: "younger-for-longer.pdf", name: "Younger for Longer.pdf" },
+  epub: { key: "younger-for-longer.epub", name: "Younger for Longer.epub" },
   // the two bonuses that come with the book (from 18 December 2026); every buyer, earlier ones included, gets them
-  "body-check": { key: "the-10-minute-body-check.pdf", name: "The 10-Minute Body Check.pdf" },
-  lifesaver: { key: "five-minutes-that-save-a-life.pdf", name: "Five Minutes That Save a Life.pdf" },
+  "body-check": { key: "7-signs-youre-ageing-well.pdf", name: "7 Signs You're Ageing Well.pdf" },
+  lifesaver: { key: "know-what-to-do.pdf", name: "Know What To Do.pdf" },
 };
 const LINK_SECONDS = 300;
 
